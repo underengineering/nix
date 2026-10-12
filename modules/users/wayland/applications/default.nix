@@ -6,7 +6,7 @@
 }: {
   imports = [
     (import ./firefox {inherit inputs;})
-    ./crabbar
+    ./quickshell
     ./dunst
     ./hyprland
     ./hyprpaper

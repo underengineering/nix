@@ -18,7 +18,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("eval $(ssh-agent)")
 
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("crabbar")
     hl.exec_cmd("swayidle -w before-sleep lock")
 
     -- https://github.com/NixOS/nixpkgs/issues/189851

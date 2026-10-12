@@ -6,7 +6,6 @@
 }: {
   overlays = [
     inputs.fzf-runner.overlays.default
-    inputs.crabbar.overlays.default
     (final: prev: {
       hyprland = inputs.hyprland.packages.${pkgs.system}.default;
       hyprpaper = inputs.hyprpaper.packages.${pkgs.system}.default;
