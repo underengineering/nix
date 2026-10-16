@@ -102,13 +102,27 @@ return {
         opts = {},
     },
     {
-        "akinsho/toggleterm.nvim",
-        cmd = "ToggleTerm",
-        keys = {
-            { "<Leader>g" },
-            { "<Leader>lp", "<Cmd>TroubleToggle<CR>", desc = "[Trouble] Toggle diagnostic view" },
+        "folke/snacks.nvim",
+        ---@type snacks.Config
+        opts = {
+            bigfile = {},
+            lazygit = {
+                win = {
+                    wo = {
+                        winhighlight = "NormalFloat:Normal",
+                    },
+                },
+            },
         },
-        config = require "plugins/configs/toggleterm",
+        keys = {
+            {
+                "<Leader>g",
+                function()
+                    require("snacks").lazygit.open()
+                end,
+                desc = "Open lazygit"
+            }
+        }
     },
     {
         "petertriho/nvim-scrollbar",

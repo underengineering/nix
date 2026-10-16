@@ -159,6 +159,7 @@ return function()
             auto_focus = false
         },
         server = {
+            on_attach = on_attach,
             standalone = false,
             settings = {
                 ["rust-analyzer"] = {
