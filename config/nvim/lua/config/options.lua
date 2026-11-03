@@ -1,8 +1,17 @@
+-- Loaded before lazy.nvim startup, overrides lazyvim.config.options
+
+vim.g.mapleader = " "
+vim.g.python_recommended_style = 0
+
+-- Keep my UI/completion stack instead of LazyVim's defaults
+vim.g.lazyvim_picker = "telescope"
+vim.g.lazyvim_cmp = "nvim-cmp"
+
+-- Don't share the unnamed register with the system clipboard
+vim.opt.clipboard = ""
+
 vim.opt.number = true
 vim.opt.relativenumber = true
-
--- Allow the neovim to access the system clipboard
--- vim.opt.clipboard = "unnamedplus"
 
 -- Save undo state to a file
 vim.opt.undofile = true
@@ -22,6 +31,8 @@ vim.opt.timeoutlen = 400
 
 vim.opt.termguicolors = true
 vim.opt.background = "dark"
+
+vim.opt.wrap = true
 
 -- Scrolling sensitivity
 vim.opt.mousescroll = "ver:2,hor:4"
@@ -54,14 +65,3 @@ vim.opt.completeopt = "menu,menuone,noselect"
 vim.opt.list = true
 vim.opt.listchars:append "space:·"
 vim.opt.listchars:append "tab:-->"
-
-vim.g.mapleader = " "
-vim.g.python_recommended_style = 0
-
-vim.api.nvim_create_user_command("ForEach", function(opts)
-    vim.fn.execute(('%u,%ug/^/exe "normal! %s" | noh'):format(opts.line1, opts.line2, vim.fn.escape(opts.args, '"')))
-end, {
-    nargs = 1,
-    complete = "mapping",
-    range = "%"
-})

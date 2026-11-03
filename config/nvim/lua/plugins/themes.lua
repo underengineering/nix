@@ -6,10 +6,6 @@ return {
         enabled = true,
         priority = 10000,
         lazy = false,
-        config = function(_, opts)
-            require("gruvbox").setup(opts)
-            vim.cmd "colorscheme gruvbox"
-        end,
         ---@type GruvboxConfig
         opts = {
             dim_inactive = false,

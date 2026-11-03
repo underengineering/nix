@@ -36,6 +36,7 @@ in {
         imagemagick
         nodejs
         ripgrep
+        tree-sitter
 
         # Markdown-preview
         yarn

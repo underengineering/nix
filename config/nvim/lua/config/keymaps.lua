@@ -1,3 +1,5 @@
+-- Loaded on VeryLazy after lazyvim.config.keymaps, overrides LazyVim's defaults
+
 local keymap = vim.keymap
 
 local opts = {
@@ -17,41 +19,32 @@ local function as_expr(tbl)
     return new_opts
 end
 
--- Neo-tree & Oil
---[[ keymap.set("n", "<Leader>b", function()
-    local filetype = vim.bo.filetype
-    if filetype == "neo-tree" then
-        -- Open oil if we're in neo-tree
-        vim.cmd "Neotree close"
-        vim.cmd "Oil"
-    elseif filetype == "oil" then
-        -- Open neo-tree we're in oil
-        local current_dir = require("oil").get_current_dir()
-        vim.cmd "bdelete"
-        vim.cmd.Neotree { args = { ("dir=%s"):format(current_dir or "") } }
-    else
-        -- Check opened file editor
-        local editor_bufnr = nil
-        local filetype = nil
-        for bufnr, buf in ipairs(vim.bo) do
-            local buf_filetype = buf.filetype
-            if buf_filetype == "neo-tree" or buf_filetype == "oil" then
-                editor_bufnr = bufnr
-                filetype = buf_filetype
-                break
+-- Remove LazyVim's global mappings under prefixes I use as single keys,
+-- otherwise every press waits for 'timeoutlen'
+local function clear_leader_prefix(prefix, include_self)
+    local lhs_prefix = vim.g.mapleader .. prefix
+    for _, mode in ipairs { "n", "x" } do
+        for _, map in ipairs(vim.api.nvim_get_keymap(mode)) do
+            if vim.startswith(map.lhs, lhs_prefix) and (include_self or #map.lhs > #lhs_prefix) then
+                pcall(keymap.del, mode, map.lhs)
             end
         end
-
-        -- If no editor is opened, default to neo-tree
-        -- If neo-tree is opened, focus
-        if not editor_bufnr or filetype == "neo-tree" then
-            vim.cmd "Neotree"
-            return
-        end
-
-        -- TODO: Open oil
     end
-end, with_desc(opts, "Switch between neotree and oil")) ]]
+end
+
+for _, prefix in ipairs { "b", "g", "w" } do
+    clear_leader_prefix(prefix, false)
+end
+-- Lazy & LazyVim changelog
+clear_leader_prefix("l", true)
+clear_leader_prefix("L", true)
+
+-- LazyVim's window navigation, replaced by paging
+pcall(keymap.del, "n", "<C-j>")
+pcall(keymap.del, "n", "<C-k>")
+-- LazyVim's line moving, replaced by insert mode movement
+pcall(keymap.del, "i", "<A-j>")
+pcall(keymap.del, "i", "<A-k>")
 
 keymap.set({ "n", "v" }, "<C-k>", "<PageUp>", opts)
 keymap.set({ "n", "v" }, "<C-j>", "<PageDown>", opts)
@@ -82,7 +75,7 @@ keymap.set("n",
     with_desc(as_expr(opts), "[LSP] Rename"))
 
 keymap.set("n",
-    "<Leader>lf", function() vim.lsp.buf.format() end,
+    "<Leader>lf", function() LazyVim.format { force = true } end,
     with_desc(opts, "[LSP] Format"))
 
 keymap.set("n",
@@ -100,11 +93,11 @@ keymap.set("n",
     with_desc(opts, "[LSP] Show definition"))
 
 keymap.set("n",
-    "<Leader>l,", function() vim.diagnostic.goto_prev() end,
+    "<Leader>l,", function() vim.diagnostic.jump { count = -1, float = true } end,
     with_desc(opts, "[LSP] Go to previous diagnostic"))
 
 keymap.set("n",
-    "<Leader>l.", function() vim.diagnostic.goto_next() end,
+    "<Leader>l.", function() vim.diagnostic.jump { count = 1, float = true } end,
     with_desc(opts, "[LSP] Go to next diagnostic"))
 
 keymap.set("n",
@@ -145,3 +138,21 @@ end
 
 keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", as_expr(opts))
 keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", as_expr(opts))
+
+-- Incremental treesitter selection (nvim-treesitter main dropped its module)
+keymap.set("n", "<CR>", function()
+    if vim.bo.buftype ~= "" then return "<CR>" end
+    return "van"
+end, with_desc(as_expr { remap = true }, "Start incremental selection"))
+keymap.set("x", "<CR>", "an", with_desc({ remap = true }, "Increment selection"))
+keymap.set("x", "<Tab>", "an", with_desc({ remap = true }, "Increment selection"))
+keymap.set("x", "<S-Tab>", "in", with_desc({ remap = true }, "Decrement selection"))
+
+vim.api.nvim_create_user_command("ForEach", function(cmd_opts)
+    vim.fn.execute(('%u,%ug/^/exe "normal! %s" | noh'):format(cmd_opts.line1, cmd_opts.line2,
+        vim.fn.escape(cmd_opts.args, '"')))
+end, {
+    nargs = 1,
+    complete = "mapping",
+    range = "%"
+})
