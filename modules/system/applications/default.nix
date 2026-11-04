@@ -37,6 +37,7 @@ in {
 
     environment.systemPackages = with pkgs; [
       virtiofsd
+      fuse-overlayfs
 
       # Text editors
       vim
