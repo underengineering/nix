@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+exec flatpak run --user --command=steam com.valvesoftware.Steam "$@"
+
