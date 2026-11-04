@@ -82,6 +82,8 @@ in {
       name = cfg.cursorTheme.name;
       size = cfg.cursorTheme.size;
     };
+    # Set up a symlink for flatpak apps, needs an override
+    home.file.".themes".source = mkIf (cfg.theme.enable) "${cfg.theme.package}/share/themes";
     gtk = {
       enable = true;
       iconTheme = mkIf (cfg.iconTheme.enable) {
