@@ -11,3 +11,11 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 if not vim.g.vscode then require("highlight") end
+
+vim.api.nvim_create_user_command("AutoFormatEnable", function()
+    vim.g.autoformat = true
+end, {})
+
+vim.api.nvim_create_user_command("AutoFormatDisable", function()
+    vim.g.autoformat = false
+end, {})

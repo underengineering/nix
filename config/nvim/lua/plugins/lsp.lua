@@ -123,7 +123,7 @@ return {
     },
     {
         "mrcjkb/rustaceanvim",
-        version = "^6",
+        version = "^9",
         lazy = false,
         init = function()
             ---@module "rustaceanvim"
@@ -161,7 +161,8 @@ return {
                     standalone = false,
                     settings = {
                         ["rust-analyzer"] = {
-                            checkOnSave = { command = "clippy" }
+                            checkOnSave = true,
+                            check = { command = "clippy" },
                         }
                     }
                 }
@@ -176,15 +177,6 @@ return {
     },
     {
         "stevearc/conform.nvim",
-        init = function()
-            vim.api.nvim_create_user_command("AutoFormatEnable", function()
-                vim.g.autoformat = true
-            end, {})
-
-            vim.api.nvim_create_user_command("AutoFormatDisable", function()
-                vim.g.autoformat = false
-            end, {})
-        end,
         opts = {
             formatters_by_ft = {
                 c = { "clang-format" },

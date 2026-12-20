@@ -82,11 +82,15 @@ return {
         "petertriho/nvim-scrollbar",
         event = "BufReadPost",
         opts = {
-            show_in_active_only = false,
-            hide_if_all_visible = true,
-            excluded_filetypes = { "prompt", "TelescopePrompt", "noice", "notify" },
-            handle = {
-                color = "BufferLineTabSelected"
+            exclude = {
+                filetypes = { notify = true },
+            },
+            scrollbar = {
+                visibility = "all",
+                hide_if_all_visible = true,
+                thumb = {
+                    highlight = "BufferLineTabSelected",
+                },
             },
         },
     },
