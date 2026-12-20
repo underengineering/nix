@@ -18,7 +18,7 @@
     };
     xdph = {
       # TODO: see https://github.com/nix-community/home-manager/blob/833540099ef43cbeb28b1e3f3c21901961edb48e/modules/services/window-managers/hyprland/default.nix#L100
-      url = "github:hyprwm/xdg-desktop-portal-hyprland?rev=ba31964ee42b56bcb0d3b78a64ead5d8a1c3c6f6";
+      url = "github:hyprwm/xdg-desktop-portal-hyprland"; # ?rev=ba31964ee42b56bcb0d3b78a64ead5d8a1c3c6f6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rust-overlay = {
@@ -76,7 +76,7 @@
 
             starship.extraConfig = builtins.readFile "${self}/config/starship.toml";
             neovim.configPath = "config/nvim";
-            zsh.initExtra = builtins.readFile "${self}/config/.zshrc";
+            zsh.initContent = builtins.readFile "${self}/config/.zshrc";
             gdb.extraConfig = builtins.readFile "${self}/config/.gdbinit";
             git = {
               userName = "underengineering";
@@ -175,7 +175,7 @@
 
             starship.extraConfig = builtins.readFile "${self}/config/starship.toml";
             neovim.configPath = "config/nvim";
-            zsh.initExtra = builtins.readFile "${self}/config/.zshrc";
+            zsh.initContent = builtins.readFile "${self}/config/.zshrc";
             gdb.extraConfig = builtins.readFile "${self}/config/.gdbinit";
             git = {
               userName = "underengineering";

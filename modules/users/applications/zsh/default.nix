@@ -12,16 +12,16 @@ in {
       type = types.bool;
       default = true;
     };
-    initExtra = mkOption {
+    initContent = mkOption {
       description = "Extra commands that should be added to .zshrc.";
-      type = types.str;
+      type = types.lines;
       default = "";
     };
   };
   config = mkIf (cfg.enable) {
     programs.zsh = {
       enable = true;
-      initExtra = cfg.initExtra;
+      initContent = cfg.initContent;
     };
   };
 }

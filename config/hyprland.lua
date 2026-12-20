@@ -22,7 +22,7 @@ hl.on("hyprland.start", function()
 
     -- https://github.com/NixOS/nixpkgs/issues/189851
     hl.exec_cmd(
-    "sleep 1 && systemctl --user import-environment PATH && systemctl --user restart xdg-desktop-portal.service")
+        "sleep 1 && systemctl --user import-environment PATH && systemctl --user restart xdg-desktop-portal.service")
 end)
 
 -------------------------------
@@ -103,6 +103,10 @@ hl.config({
         key_press_enables_dpms = true,
         disable_autoreload     = true,
         enable_anr_dialog      = false,
+    },
+
+    render = {
+        direct_scanout = 1
     },
 
     ecosystem = {
@@ -199,13 +203,13 @@ hl.bind(mainMod .. " + Print",
     hl.dsp.exec_cmd([[grim -c - | wl-copy -n -t image/png; notify-send 'Screenshot copied to the clipboard.']]))
 hl.bind(mainModCtrl .. " + Print",
     hl.dsp.exec_cmd(
-    [[grim -g "$(slurp)" - | wl-copy -n -t image/png && notify-send 'Screenshot copied to the clipboard.']]))
+        [[grim -g "$(slurp)" - | wl-copy -n -t image/png && notify-send 'Screenshot copied to the clipboard.']]))
 hl.bind(mainMod .. " + SHIFT + Print",
     hl.dsp.exec_cmd(
-    [[grim -g "$(slurp)" - | tesseract - - | wl-copy && notify-send 'OCR result copied to the clipboard.' || notify-send 'OCR failed']]))
+        [[grim -g "$(slurp)" - | tesseract - - | wl-copy && notify-send 'OCR result copied to the clipboard.' || notify-send 'OCR failed']]))
 hl.bind(mainMod .. " + SHIFT + O",
     hl.dsp.exec_cmd(
-    [[wl-paste -t image | tesseract - - | wl-copy && notify-send 'OCR result copied to the clipboard.' || notify-send 'OCR failed']]))
+        [[wl-paste -t image | tesseract - - | wl-copy && notify-send 'OCR result copied to the clipboard.' || notify-send 'OCR failed']]))
 hl.bind(mainModCtrl .. " + S", hl.dsp.exec_cmd("wl-paste -t image | swappy -f -"))
 
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("volumectl -5"))
