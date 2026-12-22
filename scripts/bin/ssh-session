@@ -1,15 +1,10 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
-runtime_dir="$XDG_RUNTIME_DIR"
-# if [ -z "$KITTY_PID" ]; then
+runtime_dir="${XDG_RUNTIME_DIR:-/tmp}"
 control_master="ssh-%C"
-# else
-#     control_master="kssh-$KITTY_PID-%C"
-# fi
-
 control_master_path="$runtime_dir/$control_master"
 
-\ssh -C \
+exec ssh -C \
     -o ControlMaster=auto                   \
     -o ControlPath="${control_master_path}" \
     -o ControlPersist=yes                   \

@@ -15,8 +15,6 @@ hl.env("AQ_DRM_DEVICES", "/dev/dri/card2")
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("eval $(ssh-agent)")
-
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("swayidle -w before-sleep lock")
 

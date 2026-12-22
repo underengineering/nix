@@ -2,14 +2,14 @@
 
 function notify-volume() {
     volume=$(wpctl get-volume @DEFAULT_SINK@ | sed 's/^Volume: //' | awk '{printf "%d", $1*100}')
-    notify-send -r 10002 -i audio-volume-medium-symbolic -h int:value:$volume "Volume: $volume%"
+    notify-send -r 10002 -i audio-volume-medium-symbolic -h "int:value:$volume" "Volume: $volume%"
 }
 
 function notify-muted() {
     notify-send -r 10002 -i audio-volume-muted-symbolic "Volume: MUTED"
 }
 
-case $1 in
+case "${1:-}" in
     "+"*)
         wpctl set-volume @DEFAULT_SINK@ "${1:1}%+"
         ;;
@@ -26,7 +26,7 @@ case $1 in
                 notify-volume
                 ;;
         esac
-        exit 1
+        exit 0
         ;;
     *)
         echo "Usage: volumectl [+-]{volume}"
@@ -35,4 +35,3 @@ case $1 in
 esac
 
 notify-volume
-
